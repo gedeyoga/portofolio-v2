@@ -1,0 +1,125 @@
+/*
+ * Motion system untuk M1–M3. Lihat docs/09-motion-plan.md.
+ * Aturan: CSS-only, maksimal 200ms, ease-out, tanpa shadow/gradient,
+ * tanpa animasi saat load. Transisi warna/opasitas tetap hidup saat
+ * prefers-reduced-motion; hanya gerak (transform) yang di-opt-in.
+ */
+
+.motion-interactive {
+  transition-property: color, background-color, border-color, text-decoration-color, opacity;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+.motion-underline {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-fast) var(--ease-out);
+}
+
+.motion-underline:hover,
+.motion-underline:focus-visible,
+.group:hover .motion-underline,
+.group:focus-visible .motion-underline {
+  text-decoration-color: currentColor;
+}
+
+.motion-surface {
+  transition-property: background-color, color;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--ease-out);
+}
+
+.motion-fade {
+  transition: opacity var(--motion-fast) var(--ease-out);
+}
+
+.motion-prose a {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-fast) var(--ease-out);
+}
+
+.motion-prose a:hover,
+.motion-prose a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.motion-hover-line {
+  transition:
+    border-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
+}
+
+.motion-hover-line:hover,
+.motion-hover-line:focus-visible {
+  border-color: var(--color-strong);
+}
+
+.motion-hover-line:hover .motion-title,
+.motion-hover-line:focus-visible .motion-title {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-arrow {
+    transition: transform var(--motion-fast) var(--ease-out);
+  }
+
+  .motion-press {
+    transition:
+      transform var(--motion-fast) var(--ease-out),
+      opacity var(--motion-fast) var(--ease-out),
+      color var(--motion-fast) var(--ease-out),
+      background-color var(--motion-fast) var(--ease-out),
+      border-color var(--motion-fast) var(--ease-out);
+  }
+
+  .group:hover .motion-arrow,
+  .group:focus-visible .motion-arrow {
+    transform: translateX(2px);
+  }
+
+  .motion-press:active:not(:disabled) {
+    transform: translateY(1px);
+    opacity: 0.9;
+  }
+
+  .motion-menu-open {
+    animation: motion-menu-in var(--motion-fast) var(--ease-out) both;
+  }
+
+  @keyframes motion-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Reduced motion: feedback warna/opasitas tetap ada, gerak dimatikan. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-press {
+    transition:
+      opacity var(--motion-fast) var(--ease-out),
+      color var(--motion-fast) var(--ease-out),
+      background-color var(--motion-fast) var(--ease-out),
+      border-color var(--motion-fast) var(--ease-out);
+  }
+
+  .motion-arrow {
+    transition: none;
+  }
+
+  .motion-menu-open {
+    animation: none;
+  }
+}

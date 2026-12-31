@@ -1,0 +1,13 @@
+{
+  "name": "Gede Yoga — Portfolio",
+  "short_name": "Gede Yoga",
+  "description": "Websites and products built to earn their keep.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f2ef",
+  "theme_color": "#f2f2ef",
+  "icons": [
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

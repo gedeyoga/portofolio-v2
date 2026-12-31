@@ -1,0 +1,83 @@
+/*
+ * Design tokens dari FigCraft "Portfolio Landing — Gede Yoga".
+ * Sumber kebenaran warna, spacing, dan ukuran. Jangan menambah nilai baru
+ * di komponen; jika butuh token, tambahkan di sini dan catat di docs/03.
+ */
+
+@theme {
+  /* Color — Light (default) */
+  --color-bg-default: #f2f2ef;
+  --color-raised: #ffffff;
+  --color-fg-default: #111214;
+  --color-muted: #3f4145;
+  --color-subtle: #6d6d69;
+  --color-accent: #1d3a8f;
+  --color-line-default: #d6d5ce;
+  --color-strong: #b8b7ae;
+  --color-section: #d6d5ce;
+
+  /* Typography families — variabel diisi next/font/local (src/app/fonts.ts) */
+  --font-display:
+    var(--font-serif), "TeX Gyre Pagella", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: var(--font-sans), system-ui, "Segoe UI", sans-serif;
+  --font-label: var(--font-mono), Inconsolata, Consolas, ui-monospace, monospace;
+
+  /* Spacing — skala asli FigCraft, jangan dibulatkan */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 22px;
+  --spacing-6: 28px;
+  --spacing-7: 40px;
+  --spacing-8: 52px;
+  --spacing-9: 56px;
+  --spacing-10: 64px;
+  --spacing-11: 72px;
+  --spacing-12: 84px;
+  --spacing-3xs: 3px;
+  --spacing-xs: 10px;
+  --spacing-sm: 14px;
+  --spacing-2xl: 26px;
+  --spacing-3xl: 32px;
+  --spacing-5xl: 80px;
+
+  /* Layout */
+  --container-content: 1344px;
+  --container-prose: 700px;
+  --container-about: 744px;
+
+  --radius-none: 0px;
+}
+
+[data-color="Dark"] {
+  --color-bg-default: #0b0b0c;
+  --color-raised: #121214;
+  --color-fg-default: #f3f1ea;
+  --color-muted: #b4b4ae;
+  --color-subtle: #8c8c86;
+  --color-accent: #8ca6e8;
+  --color-line-default: #26262a;
+  --color-strong: #3a3a37;
+  --color-section: #26262a;
+}
+
+:root {
+  /* Dipakai lewat arbitrary value Tailwind: px-(--layout-gutter) */
+  --layout-gutter: 20px;
+  --layout-section-y: 56px;
+  --layout-section-y-lg: 84px;
+
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Target sentuh minimum (WCAG 2.2 AA) */
+  --target-touch: 44px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --layout-gutter: 48px;
+  }
+}
